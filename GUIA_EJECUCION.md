@@ -153,6 +153,7 @@ Opcionalmente, identifica la línea base con una etiqueta:
 git tag v1.0-base
 ```
 
+
 Si ya modificaste el código sin registrar la línea base, conserva tu trabajo en otra carpeta, descomprime una copia limpia del ZIP original y registra primero esa versión. Después copia tus cambios, verifica las pruebas y crea el commit de refactorización.
 
 ### 5.3. Crear y conectar el repositorio remoto

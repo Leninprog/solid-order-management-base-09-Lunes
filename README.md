@@ -5,10 +5,9 @@
 
 - Grupo:
 - Integrantes:
-  - 
-  - 
-  - 
-  - 
+  - David Carvajal
+  - Lenin Arevalo
+  - Giovanny Padilla
 
 ## 2. Objetivo
 

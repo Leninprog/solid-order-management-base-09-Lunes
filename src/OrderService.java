@@ -3,7 +3,8 @@ public class OrderService {
 
     private final MemoryOrderRepository repository = new MemoryOrderRepository();
     private final DiscountCalculator discounts = new DiscountCalculator();
-    private final NotificationService notifications = new EmailNotification();
+    private final OrderConfirmationNotifier confirmationNotifier
+            = new OrderConfirmationNotifier();
     private final InvoiceGenerator invoices
             = new InvoiceGenerator();
 
@@ -22,7 +23,7 @@ public class OrderService {
     }
 
     public void sendNotification(Order order) {
-        notifications.sendEmail("Order confirmed: " + order.getId());
+        confirmationNotifier.notifyOrderConfirmed(order);
     }
 
     public Order findOrder(String id) {

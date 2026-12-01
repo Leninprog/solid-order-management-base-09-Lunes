@@ -1,12 +1,29 @@
-
 public class OrderService {
 
-    private final MemoryOrderRepository repository = new MemoryOrderRepository();
-    private final DiscountCalculator discounts = new DiscountCalculator();
-    private final OrderConfirmationNotifier confirmationNotifier
-            = new OrderConfirmationNotifier();
-    private final InvoiceGenerator invoices
-            = new InvoiceGenerator();
+    private final MemoryOrderRepository repository;
+    private final DiscountCalculator discounts;
+    private final InvoiceGenerator invoices;
+    private final OrderConfirmationService confirmationService;
+
+    public OrderService() {
+        this(
+            new MemoryOrderRepository(),
+            new DiscountCalculator(),
+            new InvoiceGenerator(),
+            new OrderConfirmationService()
+        );
+    }
+
+    public OrderService(
+            MemoryOrderRepository repository,
+            DiscountCalculator discounts,
+            InvoiceGenerator invoices,
+            OrderConfirmationService confirmationService) {
+        this.repository = repository;
+        this.discounts = discounts;
+        this.invoices = invoices;
+        this.confirmationService = confirmationService;
+    }
 
     public long processOrder(Order order, Payment payment) {
         long amount = discounts.finalAmount(order);
@@ -18,12 +35,8 @@ public class OrderService {
         }
         repository.save(order);
         System.out.println(invoices.generateInvoice(order, amount, collected));
-        sendNotification(order);
+        confirmationService.sendConfirmation(order);
         return collected;
-    }
-
-    public void sendNotification(Order order) {
-        confirmationNotifier.notifyOrderConfirmed(order);
     }
 
     public Order findOrder(String id) {

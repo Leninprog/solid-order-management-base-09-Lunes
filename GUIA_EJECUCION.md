@@ -51,7 +51,7 @@ java -cp out Main
 
 `-cp out` indica dónde buscar las clases compiladas.
 
-Salida esperada del proyecto inicial:
+Salida esperada (se mantiene igual que en el proyecto inicial):
 
 ```text
 INVOICE A01 | total cents=9500 | collected cents=9500
@@ -103,6 +103,17 @@ Passed: 8
 También se imprimen las facturas y notificaciones correspondientes a los pedidos de prueba.
 
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
+
+### 4.1. Escenarios adicionales de SOLID
+
+Con la aplicación ya compilada:
+
+```sh
+javac -cp out -d out -sourcepath src test/SolidScenariosTest.java
+java -cp out SolidScenariosTest
+```
+
+`SolidScenariosTest` comprueba el descuento VIP, la incorporación de una política nueva (OCP), el contrato de pago (LSP), las facturas y confirmaciones por correo (SRP/ISP) y la sustitución del repositorio (DIP).
 
 ## 5. Configuración inicial de Git y GitHub
 

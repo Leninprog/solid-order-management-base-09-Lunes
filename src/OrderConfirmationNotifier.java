@@ -1,16 +1,12 @@
 public class OrderConfirmationNotifier {
 
-    private final NotificationService notifications;
+    private final EmailSender emailSender;
 
-    public OrderConfirmationNotifier() {
-        this(new EmailNotification());
-    }
-
-    public OrderConfirmationNotifier(NotificationService notifications) {
-        this.notifications = notifications;
+    public OrderConfirmationNotifier(EmailSender emailSender) {
+        this.emailSender = emailSender;
     }
 
     public void notifyOrderConfirmed(Order order) {
-        notifications.sendEmail("Order confirmed: " + order.getId());
+        emailSender.sendEmail("Order confirmed: " + order.getId());
     }
 }
